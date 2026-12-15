@@ -5,6 +5,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitView
 import platform.UIKit.UIView
 
+actual class SushiLottieAnimationState actual constructor()
+
 // TODO: ios implementation to be added
 @Composable
 actual fun SushiAnimation(
