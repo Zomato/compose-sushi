@@ -110,6 +110,10 @@ kotlin {
             api(project(":sushi-core"))
             implementation(libs.kotlinx.coroutines.core)
         }
+        // Markdown parser tests run on the JVM with a bare Composition; no UI test harness needed.
+        androidUnitTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
         wasmJsMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
         }
@@ -136,6 +140,11 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Compose runtime calls android.os.Trace; the JVM unit tests need the stub to no-op.
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 }
 

@@ -36,7 +36,13 @@ import com.zomato.sushi.compose.foundation.fontWeight
 class FontWeightProcessor(): Processor {
 
     companion object {
-        private val FONT_REGEX = "(\\<)(.+?)(\\|)((.|\\n)+?)(\\>)".toRegex()
+        /*
+         * <u> tags are still in the text when this runs (UnderlineAnnotaterProcessor is last), so
+         * the font spec may not contain '<' or '>', and the text consumes a "<u>" whole. Otherwise
+         * "<u>T&C<u>} and {x|<u>" in two underlined links is read as one font tag and the text
+         * between the links is lost.
+         */
+        private val FONT_REGEX = "(\\<)((?:(?![<>]).)+?)(\\|)((?:<u>|(?!<u>|>)(?:.|\\n))+?)(\\>)".toRegex()
         private const val FONT_GROUP = 2
         private const val TEXT_GROUP = 4
         private val FONT_DATA_DELIMITER = "-".toRegex()
