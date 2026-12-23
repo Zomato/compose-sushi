@@ -16,6 +16,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -100,9 +101,12 @@ fun SushiIndicator(
             .width(IntrinsicSize.Max)
             .testTag("SushiIndicator")
     ) {
-        val currentPageOffset by remember(dotCount, currentPage, currentPageOffsetFraction()) {
+        // Read the offset only inside derivedStateOf: calling it here (e.g. as a remember key) would
+        // recompose the indicator and every dot on each scroll frame. Same values, fewer recompositions.
+        val latestOffsetFraction by rememberUpdatedState(currentPageOffsetFraction)
+        val currentPageOffset by remember(dotCount, currentPage) {
             derivedStateOf {
-                (currentPage + currentPageOffsetFraction()).coerceIn(0f, (dotCount - 1).toFloat())
+                (currentPage + latestOffsetFraction()).coerceIn(0f, (dotCount - 1).toFloat())
             }
         }
 
