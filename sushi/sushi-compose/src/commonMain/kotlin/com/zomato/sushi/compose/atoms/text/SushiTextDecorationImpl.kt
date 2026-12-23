@@ -23,14 +23,11 @@ import com.zomato.sushi.compose.utils.toPx
 @Composable
 internal fun Modifier.textDecoration(
     textDecoration: SushiTextDecoration,
-    textLayoutResult: TextLayoutResult?,
+    textLayoutResult: () -> TextLayoutResult?,
     defaultColor: ColorSpec,
     fontSize: TextUnit,
     fontWeight: FontWeight? = null,
 ) : Modifier {
-    if (textLayoutResult == null) {
-        return this
-    }
     return this.then(
         when (textDecoration) {
             is SushiTextDecoration.LineThrough -> {
@@ -66,13 +63,14 @@ internal fun Modifier.textDecoration(
 }
 
 private fun Modifier.textUnderline(
-    layoutResult: TextLayoutResult,
+    layoutResult: () -> TextLayoutResult?,
     dotSize: Float = 4f,
     gapSize: Float = 4f,
     strokeWidth: Float = 2f,
     color: Color = Color.Black
 ): Modifier = this.then(
     Modifier.drawBehind {
+        val layoutResult = layoutResult() ?: return@drawBehind
         val pathEffect = PathEffect.dashPathEffect(floatArrayOf(dotSize, gapSize), 0f)
         val lineCount = layoutResult.lineCount
 
@@ -93,19 +91,22 @@ private fun Modifier.textUnderline(
 )
 
 internal fun Modifier.textDashedUnderline(
-    layoutResult: TextLayoutResult,
+    layoutResult: () -> TextLayoutResult?,
     dotSize: Float = 4f,
     gapSize: Float = 4f,
     strokeWidth: Float = 2f,
     color: Color = Color.Black
 ): Modifier = this.then(
     Modifier.drawBehind {
-        val pathEffect = PathEffect.dashPathEffect(floatArrayOf(dotSize, gapSize), 0f)
+        val layoutResult = layoutResult() ?: return@drawBehind
         val textLength = layoutResult.layoutInput.text.length
         if (textLength == 0) return@drawBehind
 
         val annotations = layoutResult.layoutInput.text.getStringAnnotations(
             UnderlineAnnotaterProcessor.ANNOTATION_TAG, 0, textLength)
+        if (annotations.isEmpty()) return@drawBehind
+
+        val pathEffect = PathEffect.dashPathEffect(floatArrayOf(dotSize, gapSize), 0f)
 
         annotations.forEach { ann ->
             if (ann.start >= ann.end) return@forEach
@@ -141,13 +142,14 @@ internal fun Modifier.textDashedUnderline(
 )
 
 private fun Modifier.textStrikeThrough(
-    layoutResult: TextLayoutResult,
+    layoutResult: () -> TextLayoutResult?,
     dotSize: Float = 4f,
     gapSize: Float = 4f,
     strokeWidth: Float = 2f,
     color: Color = Color.Black
 ): Modifier = this.then(
     Modifier.drawBehind {
+        val layoutResult = layoutResult() ?: return@drawBehind
         val pathEffect = PathEffect.dashPathEffect(floatArrayOf(dotSize, gapSize), 0f)
         val lineCount = layoutResult.lineCount
 
@@ -203,7 +205,7 @@ private fun MultilineDottedUnderlineSushiTextPreview() {
                 textDecoration = SushiTextDecoration.Underline(
                     color = color
                 ),
-                textLayoutResult = layoutResult,
+                textLayoutResult = { layoutResult },
                 fontWeight = type.typeStyle.fontWeight!!,
                 fontSize = type.typeStyle.fontSize,
                 defaultColor = color

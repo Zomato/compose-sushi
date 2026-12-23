@@ -174,7 +174,9 @@ private fun SushiTextImpl(
         val underlineColor = (textDecoration
                 as? SushiTextDecoration.Underline)?.color?.takeIfSpecified() ?: textColor
 
-        var textLayoutResult: TextLayoutResult? by remember { mutableStateOf(null) }
+        // Read only while drawing: reading it here would build every text a second time, because it is
+        // set each time the text is measured.
+        val textLayoutResult = remember { mutableStateOf<TextLayoutResult?>(null) }
 
         val localCurrentTextStyle = LocalTextStyle.current
         val textStyle = remember(
@@ -226,7 +228,7 @@ private fun SushiTextImpl(
                 textDecoration = null,
                 textAlign = textAlign,
                 onTextLayout = {
-                    textLayoutResult = it
+                    textLayoutResult.value = it
                     onTextLayout(it)
                 },
                 overflowText = overflowText,
@@ -235,18 +237,14 @@ private fun SushiTextImpl(
                 minLines = minLines,
                 autoSize = autoSize,
                 Modifier
-                    .let {
-                        textLayoutResult?.let { it1 ->
-                            it.textDashedUnderline(
-                                layoutResult = it1,
-                                color = underlineColor.value
-                            )
-                        } ?: it
-                    }
+                    .textDashedUnderline(
+                        layoutResult = { textLayoutResult.value },
+                        color = underlineColor.value
+                    )
                     .ifNonNull(textDecoration) {
                         this.textDecoration(
                             textDecoration = it,
-                            textLayoutResult = textLayoutResult,
+                            textLayoutResult = { textLayoutResult.value },
                             fontWeight = textStyle.fontWeight,
                             fontSize = textStyle.fontSize,
                             defaultColor = textColor
@@ -268,23 +266,19 @@ private fun SushiTextImpl(
                 softWrap = softWrap,
                 minLines = minLines,
                 onTextLayout = {
-                    textLayoutResult = it
+                    textLayoutResult.value = it
                     onTextLayout(it)
                 },
                 autoSize = autoSize,
                 Modifier
-                    .let {
-                        textLayoutResult?.let { it1 ->
-                            it.textDashedUnderline(
-                                layoutResult = it1,
-                                color = underlineColor.value
-                            )
-                        } ?: it
-                    }
+                    .textDashedUnderline(
+                        layoutResult = { textLayoutResult.value },
+                        color = underlineColor.value
+                    )
                     .ifNonNull(textDecoration) {
                         this.textDecoration(
                             textDecoration = it,
-                            textLayoutResult = textLayoutResult,
+                            textLayoutResult = { textLayoutResult.value },
                             fontWeight = textStyle.fontWeight,
                             fontSize = textStyle.fontSize,
                             defaultColor = textColor
