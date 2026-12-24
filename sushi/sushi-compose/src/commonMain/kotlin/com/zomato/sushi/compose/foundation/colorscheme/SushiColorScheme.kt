@@ -1,8 +1,5 @@
 package com.zomato.sushi.compose.foundation.colorscheme
 
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import com.zomato.sushi.compose.atoms.color.asColorSpec
 import com.zomato.sushi.compose.foundation.SushiColorScheme
 import com.zomato.sushi.compose.foundation.SushiColorSchemeType
@@ -16,7 +13,6 @@ import com.zomato.sushi.compose.foundation.SushiRawColorTokens
  * @author gupta.anirudh@zomato.com
  */
 fun sushiLightColorScheme(
-    materialColorScheme: ColorScheme = lightColorScheme(),
     themeColorScheme: SushiColorScheme.ThemeColorScheme,
     baseColorScheme: SushiColorScheme.BaseColorScheme,
     grey: SushiColorScheme.GreyColorScheme = SushiColorScheme.GreyColorScheme(),
@@ -354,7 +350,6 @@ fun sushiLightColorScheme(
 ): SushiColorScheme =
     SushiColorScheme(
         schemeType = SushiColorSchemeType.Light,
-        material = materialColorScheme,
         grey = grey,
         red = red,
         green = green,
@@ -403,7 +398,6 @@ fun sushiLightColorScheme(
  * @author gupta.anirudh@zomato.com
  */
 fun sushiDarkColorScheme(
-    materialColorScheme: ColorScheme = darkColorScheme(),
     themeColorScheme: SushiColorScheme.ThemeColorScheme,
     baseColorScheme: SushiColorScheme.BaseColorScheme,
     grey: SushiColorScheme.GreyColorScheme = SushiColorScheme.GreyColorScheme(),
@@ -743,7 +737,6 @@ fun sushiDarkColorScheme(
 ): SushiColorScheme =
     SushiColorScheme(
         schemeType = SushiColorSchemeType.Dark,
-        material = materialColorScheme,
         grey = grey,
         red = red,
         green = green,

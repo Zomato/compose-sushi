@@ -28,17 +28,11 @@ expect val WasabiFontFamily: FontFamily
  * precise typography control throughout the application while maintaining visual
  * consistency.
  * 
- * The class also includes Material Typography definitions to ensure proper styling
- * of standard Material components.
- *
- * @property materialTypography Typography definitions for Material components
  * @property light050 through extraBold900 Text styles for all weight/size combinations
  *
  * @author gupta.anirudh@zomato.com
  */
 data class SushiTypography(
-    val materialTypography: Typography,
-    
     // Light weight text styles
     val light050: TextStyle,
     val light100: TextStyle,

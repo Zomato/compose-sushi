@@ -1,6 +1,5 @@
 package com.zomato.sushi.compose.foundation
 
-import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 
@@ -11,7 +10,6 @@ import androidx.compose.ui.text.font.FontFamily
  * defaults for all text styles. It enables consistent typography across the application
  * with the option to override specific styles as needed.
  *
- * @param materialTypography Material3 Typography to be used by Material components
  * @param fontFamily The font family to apply to all text styles
  * @param light050 through extraBold900 Text styles for all weight/size combinations
  * @return A fully configured SushiTypography instance
@@ -19,7 +17,6 @@ import androidx.compose.ui.text.font.FontFamily
  * @author gupta.anirudh@zomato.com
  */
 fun sushiTypography(
-    materialTypography: Typography = MaterialTypography,
     fontFamily: FontFamily = OkraFontFamily,
 
     light050: TextStyle = SushiTypographyTokens.Light050.with(fontFamily = fontFamily),
@@ -88,7 +85,6 @@ fun sushiTypography(
     extraBold800: TextStyle = SushiTypographyTokens.ExtraBold800.with(fontFamily = fontFamily),
     extraBold900: TextStyle = SushiTypographyTokens.ExtraBold900.with(fontFamily = fontFamily)
 ): SushiTypography = SushiTypography(
-    materialTypography = materialTypography,
     light050 = light050,
     light100 = light100,
     light200 = light200,

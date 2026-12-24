@@ -1,6 +1,5 @@
 package com.zomato.sushi.compose.foundation
 
-import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Immutable
 import com.zomato.sushi.compose.atoms.color.ColorSpec
 import com.zomato.sushi.compose.atoms.color.asColorSpec
@@ -19,13 +18,11 @@ import com.zomato.sushi.compose.atoms.color.asColorSpec
  * and use.
  *
  * @property schemeType Type of color scheme (Light or Dark)
- * @property material Material3 ColorScheme for integration with standard Material components
  * @author gupta.anirudh@zomato.com
  */
 @Immutable
 data class SushiColorScheme(
     val schemeType: SushiColorSchemeType,
-    val material: ColorScheme,
 
     val black: ColorSpec = Black,
     val pureBlack: ColorSpec = PureBlack,

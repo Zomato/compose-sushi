@@ -1,8 +1,5 @@
 package com.zomato.sushi.compose.foundation.colorscheme
 
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import com.zomato.sushi.compose.atoms.color.asColorSpec
 import com.zomato.sushi.compose.foundation.SushiColorScheme
 import com.zomato.sushi.compose.foundation.SushiColorSchemeType
@@ -29,11 +26,8 @@ fun sushiTealColorScheme(type: SushiColorSchemeType): SushiColorScheme {
  *
  * @author gupta.anirudh@zomato.com
  */
-fun sushiTealDarkColorScheme(
-    materialColorScheme: ColorScheme = darkColorScheme()
-): SushiColorScheme {
+fun sushiTealDarkColorScheme(): SushiColorScheme {
     return sushiDarkColorScheme(
-        materialColorScheme = materialColorScheme,
         themeColorScheme = SushiColorScheme.ThemeColorScheme(
             v050 = SushiRawColorTokens.Teal900.asColorSpec(),
             v100 = SushiRawColorTokens.Teal800.asColorSpec(),
@@ -65,11 +59,8 @@ fun sushiTealDarkColorScheme(
     )
 }
 
-fun sushiTealLightColorScheme(
-    materialColorScheme: ColorScheme = lightColorScheme()
-): SushiColorScheme {
+fun sushiTealLightColorScheme(): SushiColorScheme {
     return sushiLightColorScheme(
-        materialColorScheme = materialColorScheme,
         themeColorScheme = SushiColorScheme.ThemeColorScheme(
             v050 = SushiRawColorTokens.Teal050.asColorSpec(),
             v100 = SushiRawColorTokens.Teal100.asColorSpec(),

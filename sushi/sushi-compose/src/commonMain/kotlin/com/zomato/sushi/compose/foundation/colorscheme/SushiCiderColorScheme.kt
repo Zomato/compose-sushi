@@ -1,8 +1,5 @@
 package com.zomato.sushi.compose.foundation.colorscheme
 
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import com.zomato.sushi.compose.atoms.color.asColorSpec
 import com.zomato.sushi.compose.foundation.SushiColorScheme
 import com.zomato.sushi.compose.foundation.SushiColorSchemeType
@@ -29,11 +26,8 @@ fun sushiCiderColorScheme(type: SushiColorSchemeType): SushiColorScheme {
  *
  * @author gupta.anirudh@zomato.com
  */
-fun sushiCiderDarkColorScheme(
-    materialColorScheme: ColorScheme = darkColorScheme()
-): SushiColorScheme {
+fun sushiCiderDarkColorScheme(): SushiColorScheme {
     return sushiDarkColorScheme(
-        materialColorScheme = materialColorScheme,
         themeColorScheme = SushiColorScheme.ThemeColorScheme(
             v050 = SushiRawColorTokens.Cider900.asColorSpec(),
             v100 = SushiRawColorTokens.Cider800.asColorSpec(),
@@ -65,11 +59,8 @@ fun sushiCiderDarkColorScheme(
     )
 }
 
-fun sushiCiderLightColorScheme(
-    materialColorScheme: ColorScheme = lightColorScheme()
-): SushiColorScheme {
+fun sushiCiderLightColorScheme(): SushiColorScheme {
     return sushiLightColorScheme(
-        materialColorScheme = materialColorScheme,
         themeColorScheme = SushiColorScheme.ThemeColorScheme(
             v050 = SushiRawColorTokens.Cider050.asColorSpec(),
             v100 = SushiRawColorTokens.Cider100.asColorSpec(),

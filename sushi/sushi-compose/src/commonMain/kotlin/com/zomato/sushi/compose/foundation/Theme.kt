@@ -5,7 +5,11 @@ package com.zomato.sushi.compose.foundation
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -191,6 +195,17 @@ val SushiTheme.colorSchemeType: SushiColorSchemeType
     @ReadOnlyComposable
     get() = SushiTheme.colors.schemeType
 
+// Created once: MaterialTheme treats every new instance as a change and recomposes all of its content.
+private val MaterialLightColorScheme = lightColorScheme()
+private val MaterialDarkColorScheme = darkColorScheme()
+
+/**
+ * Returns the Material colors that match the given Sushi color scheme type.
+ */
+private fun defaultMaterialColorScheme(type: SushiColorSchemeType): ColorScheme = when (type) {
+    SushiColorSchemeType.Light -> MaterialLightColorScheme
+    SushiColorSchemeType.Dark -> MaterialDarkColorScheme
+}
 
 /**
  * Composable function that provides Sushi theming to its content.
@@ -205,6 +220,8 @@ val SushiTheme.colorSchemeType: SushiColorSchemeType
  * @param colorTokenMapper Function to map color tokens to ColorSpec values
  * @param iconFontFamily FontFamily used to render icon glyphs; override when using a custom icon font
  * @param defaultIconSet Icon codepoint mappings used by Sushi components; override when custom icon font codepoints differ from Wasabi
+ * @param materialColorScheme Colors for the Material components inside [content]; light or dark to match [colorScheme] by default, not inherited from an outer [SushiTheme]
+ * @param materialTypography Text styles for the Material components inside [content]
  * @param content Content to which the theming will be applied
  *
  * @author gupta.anirudh@zomato.com
@@ -218,12 +235,14 @@ fun SushiTheme(
     colorTokenMapper: SushiColorTokenMapper = SushiTheme.colorTokenMapper,
     iconFontFamily: FontFamily = SushiTheme.iconTypography,
     defaultIconSet: SushiDefaultIconSet = SushiTheme.defaultIconSet,
+    materialColorScheme: ColorScheme = defaultMaterialColorScheme(colorScheme.schemeType),
+    materialTypography: Typography = MaterialTypography,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = colorScheme.material,
+        colorScheme = materialColorScheme,
         shapes = MaterialTheme.shapes,
-        typography = typography.materialTypography
+        typography = materialTypography
     ) {
         val textSelectionColors = TextSelectionColors(
             handleColor = colorScheme.theme.v500.value,
