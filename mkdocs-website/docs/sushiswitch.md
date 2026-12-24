@@ -62,3 +62,6 @@ SushiSwitch(
 | <div class='parameter'>`padding`</div>| The padding around the switch component |
 | <div class='parameter'>`verticalAlignment`</div>| The vertical alignment of the switch relative to its text |
 | <div class='parameter'>`direction`</div>| The position of the switch relative to its text (Start or End) |
+| <div class='parameter'>`trackColor`</div>| The color of the track when checked. The theme's color when null |
+| <div class='parameter'>`uncheckedColor`</div>| The color for the switch when unchecked. The theme's grey when null |
+| <div class='parameter'>`uncheckedTrackColor`</div>| The color of the track when unchecked. The theme's grey when null |
