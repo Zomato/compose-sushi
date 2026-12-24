@@ -4,7 +4,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.zomato.sushi.compose.R
+import com.zomato.sushi.core.R
 
 /**
  * Defines the Okra font family used as the primary typeface in the Sushi design system.

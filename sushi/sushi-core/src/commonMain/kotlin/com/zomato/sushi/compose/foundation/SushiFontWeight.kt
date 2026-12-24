@@ -1,7 +1,5 @@
 package com.zomato.sushi.compose.foundation
 
-import androidx.compose.ui.text.font.FontWeight
-
 /**
  * Defines the standardized font weight options available in the Sushi design system.
  *
@@ -28,10 +26,3 @@ enum class SushiFontWeight(val label: String, val weight: Int) {
         fun fromLabel(label: String?): SushiFontWeight? = entries.firstOrNull { it.label == label }
     }
 }
-
-/**
- * Extension function to convert a SushiFontWeight to a Compose FontWeight.
- *
- * @return FontWeight corresponding to this SushiFontWeight
- */
-internal inline fun SushiFontWeight.fontWeight(): FontWeight = FontWeight(this.weight)
