@@ -1,5 +1,6 @@
 package com.zomato.sushi.compose.atoms.textfield
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Immutable
@@ -42,6 +43,7 @@ import com.zomato.sushi.compose.atoms.text.TextTypeSpec
  * @property suffixText Optional text displayed at the end of the text field (visible when the field is not empty, or in focus)
  * @property selection Optional text selection/cursor position. When provided, enables TextFieldValue mode for enhanced text control
  * @property colors Color scheme for the text field's various states
+ * @property contentPadding Optional padding between the text field's edge and its content
  * 
  * @author gupta.anirudh@zomato.com
  */
@@ -71,4 +73,5 @@ data class SushiTextFieldProps(
     val prefixText: SushiTextProps? = null,
     val suffixText: SushiTextProps? = null,
     val colors: SushiTextFieldColors? = null,
+    val contentPadding: PaddingValues? = null,
 )
