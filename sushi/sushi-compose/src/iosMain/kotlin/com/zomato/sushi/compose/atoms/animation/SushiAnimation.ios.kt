@@ -1,9 +1,8 @@
 package com.zomato.sushi.compose.atoms.animation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.viewinterop.UIKitView
-import platform.UIKit.UIView
 
 actual class SushiLottieAnimationState actual constructor()
 
@@ -15,10 +14,5 @@ actual fun SushiAnimation(
     state: SushiAnimationState,
     onClick: (() -> Unit)?
 ) {
-    UIKitView(
-        modifier = modifier,
-        factory = {
-            null as UIView
-        }
-    )
+    Box(modifier = modifier)
 }
