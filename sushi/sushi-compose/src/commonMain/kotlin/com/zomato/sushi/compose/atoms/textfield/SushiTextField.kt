@@ -279,18 +279,16 @@ private fun SushiTextFieldImpl(
 }
 
 /**
- * The Material3 outlined text field behind [SushiTextField].
+ * The outlined field behind [SushiTextField].
  *
- * Without [contentPadding] this is Material3's OutlinedTextField as it is. With it, the same field is built from
- * Material3's own parts (its decoration box and container) with that padding in place of the default 16dp, and
- * without the default 56dp by 280dp minimum size, so the field is as tall as its content and padding, or as its
- * modifier says. Such a field keeps no room above itself for a label resting on its border.
+ * - No [contentPadding]: Material3's OutlinedTextField, unchanged.
+ * - With [contentPadding]: the same field built from Material3's parts, with that padding and no minimum size.
+ *   It leaves no room above for a floating label.
  */
 @Composable
 private fun SushiOutlinedTextField(
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
-    modifier: Modifier,
     enabled: Boolean,
     readOnly: Boolean,
     textStyle: TextStyle,
@@ -312,6 +310,7 @@ private fun SushiOutlinedTextField(
     shape: Shape,
     colors: SushiTextFieldColors,
     contentPadding: PaddingValues?,
+    modifier: Modifier = Modifier,
 ) {
     val textFieldColors = colors.toTextFieldColors()
     if (contentPadding == null) {
