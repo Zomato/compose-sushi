@@ -1,22 +1,22 @@
 package com.zomato.sushi.compose.modifiers.scaleonpress
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.PointerInputModifierNode
-import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.unit.IntSize
 import com.zomato.sushi.compose.atoms.button.SushiButton
 import com.zomato.sushi.compose.atoms.button.SushiButtonProps
@@ -27,6 +27,8 @@ import com.zomato.sushi.compose.modifiers.invisibleIf
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private const val PRESSED_SCALE = 0.95f
 
 /**
  * Modifier that provides a scale animation when the component is pressed.
@@ -101,21 +103,9 @@ class SushiScaleOnPressModifierNode(
     private var delayMs: Long
 ) : Modifier.Node(), DrawModifierNode, PointerInputModifierNode {
 
-    private val actualScale = Animatable(1f)
-    private var scaleAnimateJob: Job? = null
-    private var pressedScale: Float = 1f
-    private var isPressed: Boolean = false
-        set(value) {
-            field = value
-            animateScale()
-        }
-
-    init {
-        updateNode(
-            enabled = enabled,
-            delayMs = delayMs
-        )
-    }
+    private var pressScale = Animatable(1f)
+    private var scaleJob: Job? = null
+    private var isPressed = false
 
     fun updateNode(
         enabled: Boolean,
@@ -125,78 +115,49 @@ class SushiScaleOnPressModifierNode(
         this.delayMs = delayMs
     }
 
-    override fun onAttach() {
-        super.onAttach()
+    private fun press() {
+        if (!enabled) return
+        isPressed = true
+        scaleJob?.cancel()
+        scaleJob = coroutineScope.launch {
+            delay(delayMs)
+            pressScale.animateTo(PRESSED_SCALE)
+        }
     }
 
-    private fun animateScale() {
-        if (!isAttached) {
-            scaleAnimateJob?.cancel()
-            return
-        }
-        if (isPressed) {
-            scaleAnimateJob?.cancel()
-            scaleAnimateJob = coroutineScope.launch {
-                delay(delayMs)
-                actualScale.animateTo(pressedScale, spring())
-            }
-        } else {
-            scaleAnimateJob?.cancel()
-            scaleAnimateJob = coroutineScope.launch {
-                actualScale.animateTo(
-                    1f
-                )
-            }
+    /** A quick tap ends before the shrink is seen, so a tap finishes it first. A scroll does not, and with a delay a quick tap shows none. */
+    private fun release(isTap: Boolean) {
+        if (!isPressed) return
+        isPressed = false
+        scaleJob?.cancel()
+        scaleJob = coroutineScope.launch {
+            if (isTap && delayMs == 0L) pressScale.animateTo(PRESSED_SCALE)
+            pressScale.animateTo(1f)
         }
     }
 
     override fun ContentDrawScope.draw() {
-        pressedScale = 1f - (0.05f * this.size.maxDimension) / this.size.maxDimension
-        when {
-            !enabled -> drawContent()
-            isPressed -> scale(actualScale.value, actualScale.value, center) {
-                this@draw.drawContent()
-            }
-            else -> {
-                drawContent()
-            }
-        }
+        scale(pressScale.value, pressScale.value, center) { this@draw.drawContent() }
     }
 
-    override fun onCancelPointerInput() {
-        isPressed = false
-        invalidateDraw()
-    }
+    override fun onCancelPointerInput() = release(isTap = false)
 
     override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
-        if (pass == PointerEventPass.Main) {
-            when (pointerEvent.type) {
-                PointerEventType.Press -> {
-                    isPressed = true
-                    invalidateDraw()
-                }
-
-                PointerEventType.Move -> {
-                    isPressed = false
-                    invalidateDraw()
-                }
-
-                PointerEventType.Scroll -> {
-                    isPressed = false
-                    invalidateDraw()
-                }
-
-                PointerEventType.Release -> {
-                    isPressed = false
-                    invalidateDraw()
-                }
+        when (pointerEvent.type) {
+            PointerEventType.Press -> if (pass == PointerEventPass.Main) press()
+            PointerEventType.Release -> if (pass == PointerEventPass.Main) release(isTap = true)
+            PointerEventType.Scroll -> release(isTap = false)
+            // A finger never lies quite still. Only once a list scrolls with it, or it leaves, is it no press any more.
+            PointerEventType.Move -> if (pass == PointerEventPass.Final) {
+                val hasLeft = pointerEvent.changes.any { it.isConsumed || it.isOutOfBounds(bounds, Size.Zero) }
+                if (hasLeft) release(isTap = false)
             }
         }
     }
 
     override fun onDetach() {
         isPressed = false
-        invalidateDraw()
+        pressScale = Animatable(1f)
     }
 }
 

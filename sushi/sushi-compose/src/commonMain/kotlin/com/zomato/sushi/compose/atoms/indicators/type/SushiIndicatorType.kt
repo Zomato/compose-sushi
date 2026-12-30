@@ -72,4 +72,22 @@ sealed interface SushiIndicatorType {
         val dotsGraphic: DotGraphic = DotGraphic(size = 12.dp),
         val selectedColor: Color
     ) : SushiIndicatorType
+
+    /**
+     * An indicator type for pagers that go round without an end.
+     *
+     * The selected dot is always in the middle and the others move past it. Only [visibleDotCount]
+     * dots are shown, however many pages there are, and the ones at the edges are smaller.
+     *
+     * @property dotsGraphic The size and color of the dots. They are always round
+     * @property selectedColor The color of the selected dot
+     * @property visibleDotCount The number of dots shown, an odd number
+     * @property edgeSizeFactor The size of the first and last dot, compared to the others
+     */
+    data class Infinite(
+        val dotsGraphic: DotGraphic = DotGraphic(size = 6.dp),
+        val selectedColor: Color,
+        val visibleDotCount: Int = 5,
+        val edgeSizeFactor: Float = 0.75f
+    ) : SushiIndicatorType
 }

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.zomato.sushi.compose.atoms.indicators.model.DotGraphic
 import com.zomato.sushi.compose.atoms.indicators.type.BalloonIndicator
 import com.zomato.sushi.compose.atoms.indicators.type.ColoredIndicator
+import com.zomato.sushi.compose.atoms.indicators.type.InfiniteIndicator
 import com.zomato.sushi.compose.atoms.indicators.type.ShiftIndicator
 import com.zomato.sushi.compose.atoms.indicators.type.SpringIndicator
 import com.zomato.sushi.compose.atoms.indicators.type.SushiIndicatorType
@@ -77,7 +78,7 @@ fun SushiIndicator(
  * which is useful when integrating with custom paging solutions or for animation previews.
  *
  * @param dotCount The total number of pages to display indicators for
- * @param type The visual style of the indicators (Balloon, Shift, Spring, or Colored)
+ * @param type The visual style of the indicators (Balloon, Shift, Spring, Colored, or Infinite)
  * @param currentPage The current page index (integer value)
  * @param currentPageOffsetFraction Provider function for the fractional offset of the current page
  * @param modifier Additional modifiers to apply to the indicator
@@ -100,7 +101,7 @@ fun SushiIndicator(
             .width(IntrinsicSize.Max)
             .testTag("SushiIndicator")
     ) {
-        val currentPageOffset by remember(dotCount, currentPage, currentPageOffsetFraction()) {
+        val currentPageOffset by remember(dotCount, currentPage, currentPageOffsetFraction) {
             derivedStateOf {
                 (currentPage + currentPageOffsetFraction()).coerceIn(0f, (dotCount - 1).toFloat())
             }
@@ -152,6 +153,17 @@ fun SushiIndicator(
                     modifier = Modifier.fillMaxSize(),
                     dotsGraphic = type.dotsGraphic,
                     selectedColor = type.selectedColor
+                )
+            }
+            is SushiIndicatorType.Infinite -> {
+                InfiniteIndicator(
+                    // Not limited to the first and last page, because it goes round.
+                    offsetProvider = { currentPage + currentPageOffsetFraction() },
+                    dotSpacing = dotSpacing,
+                    dotsGraphic = type.dotsGraphic,
+                    selectedColor = type.selectedColor,
+                    visibleDotCount = type.visibleDotCount,
+                    edgeSizeFactor = type.edgeSizeFactor
                 )
             }
         }
@@ -361,6 +373,23 @@ private fun SushiIndicatorColoredPreview() {
                 val value = animatedProgress.value
                 value - value.toInt()
             }
+        )
+    }
+}
+
+@SushiPreview
+@Composable
+private fun SushiIndicatorInfinitePreview() {
+    SushiPreview {
+        SushiIndicator(
+            dotCount = 7,
+            type = SushiIndicatorType.Infinite(
+                dotsGraphic = DotGraphic(size = 6.dp, color = SushiTheme.colors.grey.v500.value),
+                selectedColor = SushiTheme.colors.theme.v500.value
+            ),
+            currentPage = 0,
+            currentPageOffsetFraction = { 0f },
+            dotSpacing = 5.dp
         )
     }
 }
