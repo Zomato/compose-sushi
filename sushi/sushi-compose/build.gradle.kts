@@ -107,7 +107,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.kotlinx.collections.immutable)
             implementation(libs.kotlinx.datetime)
-            api(project(":sushi-core"))
+            api(project(":sushi-compose-core"))
             implementation(libs.kotlinx.coroutines.core)
         }
         wasmJsMain.dependencies {

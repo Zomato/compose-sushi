@@ -4,7 +4,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import com.zomato.sushi.compose.foundation.FontLoader.getFontBytes
-import composesushi.sushi_compose.generated.resources.Res.readBytes
+import composesushi.sushi_compose_core.generated.resources.Res.readBytes
 
 object FontLoader {
     private val cache = mutableMapOf<String, ByteArray>()

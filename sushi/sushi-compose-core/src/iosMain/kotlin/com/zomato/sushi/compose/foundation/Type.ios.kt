@@ -3,7 +3,7 @@ package com.zomato.sushi.compose.foundation
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
-import composesushi.sushi_compose.generated.resources.Res
+import composesushi.sushi_compose_core.generated.resources.Res
 import kotlinx.coroutines.runBlocking
 
 // TODO: Migrate to FontResource version of Font() when its available
