@@ -7,4 +7,5 @@ import androidx.compose.ui.text.font.FontWeight
  *
  * @return FontWeight corresponding to this SushiFontWeight
  */
-internal inline fun SushiFontWeight.fontWeight(): FontWeight = FontWeight(this.weight)
+@InternalSushiApi
+inline fun SushiFontWeight.fontWeight(): FontWeight = FontWeight(this.weight)

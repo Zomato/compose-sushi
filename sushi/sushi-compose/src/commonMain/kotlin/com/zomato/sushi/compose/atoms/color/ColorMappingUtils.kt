@@ -10,12 +10,14 @@ import com.zomato.sushi.compose.atoms.color.ColorVariation.Variation600
 import com.zomato.sushi.compose.atoms.color.ColorVariation.Variation700
 import com.zomato.sushi.compose.atoms.color.ColorVariation.Variation800
 import com.zomato.sushi.compose.atoms.color.ColorVariation.Variation900
+import com.zomato.sushi.compose.foundation.InternalSushiApi
 import com.zomato.sushi.compose.foundation.SushiColorScheme
 
 /**
  * @author gupta.anirudh@zomato.com
  */
-internal fun getColor(colorName: ColorName, tint: ColorVariation, colors: SushiColorScheme): ColorSpec {
+@InternalSushiApi
+fun getColor(colorName: ColorName, tint: ColorVariation, colors: SushiColorScheme): ColorSpec {
     return when (colorName) {
         ColorName.Red -> when (tint) {
             Variation50 -> colors.red.v050

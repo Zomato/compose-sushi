@@ -1,6 +1,5 @@
 package com.zomato.sushi.compose.foundation
 
-import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
@@ -42,30 +41,3 @@ actual val OkraFontFamily: FontFamily = FontFamily(
 actual val WasabiFontFamily: FontFamily = FontFamily(
     Font("com.zomato.sushi.compose.okraThin", { getFontBytes("font/wasabicons.ttf") })
 )
-
-/**
- * Default Material Typography with Okra font family applied to all text styles.
- *
- * This ensures that standard Material components will use the Sushi design system's
- * primary font family while maintaining Material's typography scale.
- */
-internal actual val MaterialTypography = Typography().let {
-    val okraFontFamily = OkraFontFamily
-    it.copy(
-        displayLarge = it.displayLarge.copy(fontFamily = okraFontFamily),
-        displayMedium = it.displayMedium.copy(fontFamily = okraFontFamily),
-        displaySmall = it.displaySmall.copy(fontFamily = okraFontFamily),
-        headlineLarge = it.headlineLarge.copy(fontFamily = okraFontFamily),
-        headlineMedium = it.headlineMedium.copy(fontFamily = okraFontFamily),
-        headlineSmall = it.headlineSmall.copy(fontFamily = okraFontFamily),
-        titleLarge = it.titleLarge.copy(fontFamily = okraFontFamily),
-        titleMedium = it.titleMedium.copy(fontFamily = okraFontFamily),
-        titleSmall = it.titleSmall.copy(fontFamily = okraFontFamily),
-        bodyLarge = it.bodyLarge.copy(fontFamily = okraFontFamily),
-        bodyMedium = it.bodyMedium.copy(fontFamily = okraFontFamily),
-        bodySmall = it.bodySmall.copy(fontFamily = okraFontFamily),
-        labelLarge = it.labelLarge.copy(fontFamily = okraFontFamily),
-        labelMedium = it.labelMedium.copy(fontFamily = okraFontFamily),
-        labelSmall = it.labelSmall.copy(fontFamily = okraFontFamily)
-    )
-}

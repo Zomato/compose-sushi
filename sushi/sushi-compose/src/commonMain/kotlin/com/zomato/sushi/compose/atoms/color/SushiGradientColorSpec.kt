@@ -2,9 +2,6 @@ package com.zomato.sushi.compose.atoms.color
 
 import androidx.annotation.FloatRange
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -17,7 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.unit.dp
 import com.zomato.sushi.compose.atoms.color.SushiGradientColorSpec.GradientType
 import com.zomato.sushi.compose.atoms.color.SushiGradientColorSpec.LinearDirection.BottomLeftToTopRight
 import com.zomato.sushi.compose.atoms.color.SushiGradientColorSpec.LinearDirection.BottomRightToTopLeft
@@ -31,7 +27,6 @@ import com.zomato.sushi.compose.foundation.SushiColorSchemeType
 import com.zomato.sushi.compose.foundation.ThemedProps
 import com.zomato.sushi.compose.foundation.ThemedPropsProvider
 import com.zomato.sushi.compose.foundation.getThemedProps
-import com.zomato.sushi.compose.internal.SushiPreview
 import com.zomato.sushi.compose.modifiers.foreground.foreground
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -395,41 +390,5 @@ fun Modifier.background(
     if (gradients.isEmpty()) return this
     return gradients.fold(this) { acc, gradient ->
         acc.background(gradient.toBrush(defaultTileMode, defaultGradientType))
-    }
-}
-
-@SushiPreview
-@Composable
-private fun SushiGradientPreview() {
-    SushiPreview {
-        Column {
-            val colors = persistentListOf(Color.Transparent.asColorSpec(), Color.Red.asColorSpec(), Color.Blue.asColorSpec(), Color.Green.asColorSpec())
-            val sweepGradientData = SushiGradientColorSpec(
-                colors = colors,
-                type = SushiGradientColorSpec.GradientType.Sweep()
-            )
-            Box(Modifier
-                .background(sweepGradientData.toBrush())
-                .size(200.dp)
-            )
-            val radialGradient = SushiGradientColorSpec(
-                colors = colors,
-                type = SushiGradientColorSpec.GradientType.Radial()
-            )
-            Box(Modifier
-                .background(radialGradient.toBrush())
-                .size(200.dp)
-            )
-            val linearGradientData = SushiGradientColorSpec(
-                colors = colors,
-                type = SushiGradientColorSpec.GradientType.Linear(
-                    direction = TopLeftToBottomRight
-                )
-            )
-            Box(Modifier
-                .background(linearGradientData.toBrush())
-                .size(200.dp)
-            )
-        }
     }
 }

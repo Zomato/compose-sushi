@@ -1,6 +1,5 @@
 package com.zomato.sushi.compose.foundation
 
-import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 
@@ -105,11 +104,3 @@ data class SushiTypography(
     val extraBold800: TextStyle,
     val extraBold900: TextStyle
 )
-
-/**
- * Default Material Typography with Okra font family applied to all text styles.
- * 
- * This ensures that standard Material components will use the Sushi design system's
- * primary font family while maintaining Material's typography scale.
- */
-internal expect val MaterialTypography: Typography

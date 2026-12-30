@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
 import com.zomato.sushi.core.SushiColorToken
+import com.zomato.sushi.compose.foundation.InternalSushiApi
 import com.zomato.sushi.compose.foundation.SushiTheme
 
 private val DEFAULT_TINT = ColorVariation.Variation500
@@ -58,6 +59,7 @@ data class SushiColorData private constructor(
      */
     constructor(colorName: ColorName, tint: ColorVariation = DEFAULT_TINT, alpha: Double = 1.0) : this(ColorDataInfo.NameTint(colorName, tint), alpha)
 
+    @OptIn(InternalSushiApi::class)
     override val value: Color
         @Composable @Stable get() {
             val alphaF = (alpha.coerceIn(0.0, 1.0)).toFloat() // Convert transparency to 0-255 range
