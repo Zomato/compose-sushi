@@ -118,9 +118,9 @@ private fun SushiSwitchImpl(
             enabled = isEnabled,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = enabledColor.value,
-                checkedTrackColor = SushiTheme.colors.base.theme.v300.value,
-                uncheckedThumbColor = SushiTheme.colors.grey.v200.value,
-                uncheckedTrackColor = SushiTheme.colors.grey.v500.value,
+                checkedTrackColor = (props.trackColor?.takeIfSpecified() ?: SushiTheme.colors.base.theme.v300).value,
+                uncheckedThumbColor = (props.uncheckedColor?.takeIfSpecified() ?: SushiTheme.colors.grey.v200).value,
+                uncheckedTrackColor = (props.uncheckedTrackColor?.takeIfSpecified() ?: SushiTheme.colors.grey.v500).value,
                 disabledCheckedThumbColor = SushiTheme.colors.grey.v400.value,
                 disabledCheckedTrackColor = SushiTheme.colors.grey.v200.value,
                 disabledUncheckedThumbColor = SushiTheme.colors.grey.v400.value,

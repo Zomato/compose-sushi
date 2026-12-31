@@ -20,6 +20,9 @@ import com.zomato.sushi.compose.foundation.SushiUnspecified
  * @property padding The padding around the switch component
  * @property verticalAlignment The vertical alignment of the switch relative to its text
  * @property direction The position of the switch relative to its text (Start or End)
+ * @property trackColor The color of the track when checked. The theme's color when null
+ * @property uncheckedColor The color for the switch when unchecked. The theme's grey when null
+ * @property uncheckedTrackColor The color of the track when unchecked. The theme's grey when null
  *
  * @author gupta.anirudh@zomato.com
  */
@@ -34,4 +37,7 @@ data class SushiSwitchProps(
     val padding: Dp? = null,
     val verticalAlignment: Alignment.Vertical? = null,
     val direction: SwitchDirection? = null,
+    val trackColor: ColorSpec? = null,
+    val uncheckedColor: ColorSpec? = null,
+    val uncheckedTrackColor: ColorSpec? = null,
 )

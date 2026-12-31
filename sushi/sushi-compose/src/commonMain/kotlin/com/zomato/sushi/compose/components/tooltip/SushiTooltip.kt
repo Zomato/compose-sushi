@@ -48,6 +48,7 @@ import org.jetbrains.compose.resources.painterResource
  * @param modifier Modifier to be applied to the tooltip container
  * @param focusable Whether the tooltip can receive focus
  * @param enableUserInput Whether user interactions can trigger the tooltip
+ * @param onDismissRequest Called for a tap outside, in place of dismissing the tooltip. It is dismissed when null
  * @param content The anchor content that the tooltip will be attached to
  *
  * @author gupta.anirudh@zomato.com
@@ -61,6 +62,7 @@ fun SushiTooltipBox(
     modifier: Modifier = Modifier,
     focusable: Boolean = true,
     enableUserInput: Boolean = true,
+    onDismissRequest: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     TooltipBox(
@@ -68,6 +70,7 @@ fun SushiTooltipBox(
         tooltip = tooltip,
         state = state,
         modifier = modifier,
+        onDismissRequest = onDismissRequest,
         focusable = focusable,
         enableUserInput = enableUserInput,
         content = content,

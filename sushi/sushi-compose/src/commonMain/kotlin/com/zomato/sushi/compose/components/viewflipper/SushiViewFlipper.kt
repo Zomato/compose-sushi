@@ -106,12 +106,12 @@ private fun SushiViewFlipperImpl(
         transitionSpec = {
             when (props.animationDirection) {
                 SushiViewFlipperProps.FlipAnimationDirection.FlipToBottom -> {
-                    slideInVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2, (props.flipAnimationDurationMsOrDefault) / 2), initialOffsetY = { height -> -height }) togetherWith
-                        slideOutVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2), targetOffsetY = { height -> height })
+                    slideInVertically(animationSpec = tween(props.flipAnimationDurationMsOrDefault), initialOffsetY = { height -> -height }) togetherWith
+                        slideOutVertically(animationSpec = tween(props.flipAnimationDurationMsOrDefault), targetOffsetY = { height -> height })
                 }
                 else -> {
-                    slideInVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2, (props.flipAnimationDurationMsOrDefault) / 2), initialOffsetY = { height -> height }) togetherWith
-                        slideOutVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2), targetOffsetY = { height -> -height })
+                    slideInVertically(animationSpec = tween(props.flipAnimationDurationMsOrDefault), initialOffsetY = { height -> height }) togetherWith
+                        slideOutVertically(animationSpec = tween(props.flipAnimationDurationMsOrDefault), targetOffsetY = { height -> -height })
                 }
             }.using(SizeTransform(clip = false))
         }, label = "animated content"
