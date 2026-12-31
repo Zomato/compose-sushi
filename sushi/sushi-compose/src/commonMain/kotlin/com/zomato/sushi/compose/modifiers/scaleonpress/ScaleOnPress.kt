@@ -59,6 +59,7 @@ private const val PRESSED_SCALE = 0.95f
  *
  * @param enabled Whether the scale effect is enabled
  * @param delayMs Optional delay before the scale animation starts (in milliseconds)
+ * @param onlyOwnPress Stays still when something clickable inside is pressed. Needs the element's own click before it in the chain
  * @return A modifier with the scale-on-press behavior
  *
  * @author gupta.anirudh@zomato.com
@@ -66,10 +67,12 @@ private const val PRESSED_SCALE = 0.95f
 fun Modifier.scaleOnPress(
     enabled: Boolean = true,
     delayMs: Long = 0,
+    onlyOwnPress: Boolean = false,
 ): Modifier = this.then(
     SushiScaleOnPressModifierNodeElement(
         enabled = enabled,
-        delayMs = delayMs
+        delayMs = delayMs,
+        onlyOwnPress = onlyOwnPress
     )
 )
 
@@ -78,18 +81,21 @@ fun Modifier.scaleOnPress(
  */
 data class SushiScaleOnPressModifierNodeElement(
     val enabled: Boolean,
-    val delayMs: Long
+    val delayMs: Long,
+    val onlyOwnPress: Boolean = false
 ): ModifierNodeElement<SushiScaleOnPressModifierNode>() {
 
     override fun create() = SushiScaleOnPressModifierNode(
         enabled = enabled,
-        delayMs = delayMs
+        delayMs = delayMs,
+        onlyOwnPress = onlyOwnPress
     )
 
     override fun update(node: SushiScaleOnPressModifierNode) {
         node.updateNode(
             enabled = enabled,
-            delayMs = delayMs
+            delayMs = delayMs,
+            onlyOwnPress = onlyOwnPress
         )
     }
 }
@@ -100,7 +106,8 @@ data class SushiScaleOnPressModifierNodeElement(
  */
 class SushiScaleOnPressModifierNode(
     private var enabled: Boolean,
-    private var delayMs: Long
+    private var delayMs: Long,
+    private var onlyOwnPress: Boolean = false
 ) : Modifier.Node(), DrawModifierNode, PointerInputModifierNode {
 
     private var pressScale = Animatable(1f)
@@ -109,10 +116,12 @@ class SushiScaleOnPressModifierNode(
 
     fun updateNode(
         enabled: Boolean,
-        delayMs: Long
+        delayMs: Long,
+        onlyOwnPress: Boolean = false
     ) {
         this.enabled = enabled
         this.delayMs = delayMs
+        this.onlyOwnPress = onlyOwnPress
     }
 
     private fun press() {
@@ -144,7 +153,11 @@ class SushiScaleOnPressModifierNode(
 
     override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
         when (pointerEvent.type) {
-            PointerEventType.Press -> if (pass == PointerEventPass.Main) press()
+            PointerEventType.Press -> if (pass == PointerEventPass.Main) {
+                // What is inside gets the press first, and a clickable takes it.
+                val isTakenInside = pointerEvent.changes.any { it.isConsumed }
+                if (!onlyOwnPress || !isTakenInside) press()
+            }
             PointerEventType.Release -> if (pass == PointerEventPass.Main) release(isTap = true)
             PointerEventType.Scroll -> release(isTap = false)
             // A finger never lies quite still. Only once a list scrolls with it, or it leaves, is it no press any more.
