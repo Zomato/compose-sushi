@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -15,10 +16,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
@@ -152,7 +160,7 @@ private fun SushiTextFieldImpl(
     val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
 
-    OutlinedTextField(
+    SushiOutlinedTextField(
         value = textFieldValue,
         onValueChange = { onTextFieldValueChange(it) },
         modifier = modifier,
@@ -265,8 +273,131 @@ private fun SushiTextFieldImpl(
         minLines = minLines,
         interactionSource = interactionSource,
         shape = shape,
-        colors = colors.toTextFieldColors()
+        colors = colors,
+        contentPadding = props.contentPadding
     )
+}
+
+/**
+ * The outlined field behind [SushiTextField].
+ *
+ * - No [contentPadding]: Material3's OutlinedTextField, unchanged.
+ * - With [contentPadding]: the same field built from Material3's parts, with that padding and no minimum size.
+ *   It leaves no room above for a floating label.
+ */
+@Composable
+private fun SushiOutlinedTextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    enabled: Boolean,
+    readOnly: Boolean,
+    textStyle: TextStyle,
+    label: @Composable (() -> Unit)?,
+    placeholder: @Composable (() -> Unit)?,
+    prefix: @Composable (() -> Unit)?,
+    leadingIcon: @Composable (() -> Unit)?,
+    suffix: @Composable (() -> Unit)?,
+    trailingIcon: @Composable (() -> Unit)?,
+    supportingText: @Composable (() -> Unit)?,
+    isError: Boolean,
+    visualTransformation: VisualTransformation,
+    keyboardOptions: KeyboardOptions,
+    keyboardActions: KeyboardActions,
+    singleLine: Boolean,
+    maxLines: Int,
+    minLines: Int,
+    interactionSource: MutableInteractionSource,
+    shape: Shape,
+    colors: SushiTextFieldColors,
+    contentPadding: PaddingValues?,
+    modifier: Modifier = Modifier,
+) {
+    val textFieldColors = colors.toTextFieldColors()
+    if (contentPadding == null) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = modifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            label = label,
+            placeholder = placeholder,
+            prefix = prefix,
+            leadingIcon = leadingIcon,
+            suffix = suffix,
+            trailingIcon = trailingIcon,
+            supportingText = supportingText,
+            isError = isError,
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            interactionSource = interactionSource,
+            shape = shape,
+            colors = textFieldColors
+        )
+    } else {
+        val isFocused by interactionSource.collectIsFocusedAsState()
+        val textColor = textStyle.color.takeOrElse {
+            when {
+                !enabled -> colors.disabledTextColor
+                isError -> colors.errorTextColor
+                isFocused -> colors.focusedTextColor
+                else -> colors.unfocusedTextColor
+            }.value
+        }
+        val cursorColor = if (isError) colors.errorCursorColor.value else colors.cursorColor.value
+        CompositionLocalProvider(LocalTextSelectionColors provides colors.textSelectionColors) {
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = modifier,
+                enabled = enabled,
+                readOnly = readOnly,
+                textStyle = textStyle.merge(TextStyle(color = textColor)),
+                cursorBrush = SolidColor(cursorColor),
+                visualTransformation = visualTransformation,
+                keyboardOptions = keyboardOptions,
+                keyboardActions = keyboardActions,
+                interactionSource = interactionSource,
+                singleLine = singleLine,
+                maxLines = maxLines,
+                minLines = minLines,
+                decorationBox = { innerTextField ->
+                    OutlinedTextFieldDefaults.DecorationBox(
+                        value = value.text,
+                        innerTextField = innerTextField,
+                        enabled = enabled,
+                        singleLine = singleLine,
+                        visualTransformation = visualTransformation,
+                        interactionSource = interactionSource,
+                        isError = isError,
+                        label = label,
+                        placeholder = placeholder,
+                        leadingIcon = leadingIcon,
+                        trailingIcon = trailingIcon,
+                        prefix = prefix,
+                        suffix = suffix,
+                        supportingText = supportingText,
+                        colors = textFieldColors,
+                        contentPadding = contentPadding,
+                        container = {
+                            OutlinedTextFieldDefaults.Container(
+                                enabled = enabled,
+                                isError = isError,
+                                interactionSource = interactionSource,
+                                colors = textFieldColors,
+                                shape = shape
+                            )
+                        }
+                    )
+                }
+            )
+        }
+    }
 }
 
 private fun getLabelTextComposable(

@@ -45,6 +45,22 @@ object StepperDefaults {
     }
 
     /**
+     * Gets the space between the stepper's side and its minus or plus icon while a count shows.
+     *
+     * @param size The stepper size variant
+     * @return The side spacing for the stepper's icons
+     */
+    internal fun getStepperIconSideSpacing(size: SushiStepperSize): Dp {
+        return when (size) {
+            SushiStepperSize.Small -> 6.dp
+            SushiStepperSize.SmallV2 -> 8.dp
+            SushiStepperSize.Medium -> 9.dp
+            SushiStepperSize.Large -> 9.dp
+            else -> 14.dp
+        }
+    }
+
+    /**
      * Gets the appropriate text font type for the specified stepper size.
      *
      * @param size The stepper size variant

@@ -111,6 +111,11 @@ fun SushiStepper(
         stepperMaxCount = maxCount,
         disabledMessage = disabledMessage
     )
+    val iconSideSpacing = if (currentCount == 0 || !disabledMessage?.text.isNullOrBlank()) {
+        SushiTheme.dimens.spacing.micro
+    } else {
+        StepperDefaults.getStepperIconSideSpacing(stepperSize)
+    }
     Box(
         modifier = modifier
             .testTag("SushiStepper")
@@ -132,7 +137,7 @@ fun SushiStepper(
         ) {
             // Minus Icon
             SushiIcon(modifier = Modifier
-                .padding(horizontal = SushiTheme.dimens.spacing.micro)
+                .padding(start = iconSideSpacing, end = SushiTheme.dimens.spacing.micro)
                 .invisibleIf(currentCount == 0 || !disabledMessage?.text.isNullOrBlank()),
                 props = SushiIconProps(
                     code = SushiIconCodes.IconRemove, // icon code for "minus",
@@ -212,7 +217,7 @@ fun SushiStepper(
                 .padding(
                     top = if (currentCount == 0) SushiTheme.dimens.spacing.micro else SushiTheme.dimens.spacing.femto,
                     start = SushiTheme.dimens.spacing.micro,
-                    end = SushiTheme.dimens.spacing.micro
+                    end = iconSideSpacing
                 )
                 .invisibleIf(!disabledMessage?.text.isNullOrBlank() || props.isAddButtonVisible == false)
                 .align(if (currentCount == 0) Alignment.Top else Alignment.CenterVertically),

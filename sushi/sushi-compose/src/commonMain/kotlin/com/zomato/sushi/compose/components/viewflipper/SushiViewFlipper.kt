@@ -1,7 +1,6 @@
 package com.zomato.sushi.compose.components.viewflipper
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -10,13 +9,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -77,12 +73,10 @@ fun SushiViewFlipper(
     SushiComponentBase(
         modifier
             .testTag("SushiViewFlipper")
-            .width(IntrinsicSize.Max)
-            .height(IntrinsicSize.Max)
     ) {
         SushiViewFlipperImpl(
             props,
-            Modifier.fillMaxSize(),
+            Modifier,
             onFlip,
             item
         )
@@ -101,8 +95,7 @@ private fun SushiViewFlipperImpl(
     AnimatedContent(
         targetState = currentShowingIdx.takeIf { it >=0 } ?: 0,
         modifier = modifier
-            .clipToBounds()
-            .fillMaxSize(),
+            .clipToBounds(),
         transitionSpec = {
             when (props.animationDirection) {
                 SushiViewFlipperProps.FlipAnimationDirection.FlipToBottom -> {
@@ -113,10 +106,10 @@ private fun SushiViewFlipperImpl(
                     slideInVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2, (props.flipAnimationDurationMsOrDefault) / 2), initialOffsetY = { height -> height }) togetherWith
                         slideOutVertically(animationSpec = tween((props.flipAnimationDurationMsOrDefault) / 2), targetOffsetY = { height -> -height })
                 }
-            }.using(SizeTransform(clip = false))
+            }.using(null)
         }, label = "animated content"
     ) { targetCount ->
-        Box(Modifier.fillMaxSize()) {
+        Box {
             if (targetCount <= props.countOrDefault) {
                 item(targetCount)
             }
