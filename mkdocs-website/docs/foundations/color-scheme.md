@@ -42,7 +42,6 @@ To personalize your app, create a `SushiColorScheme`:
 
 ```kotlin
 val CustomScheme = sushiLightColorScheme(
-    materialColorScheme = ...,
     themeColorScheme = ...,
     baseColorScheme = ...,
     textColorScheme = ...,

@@ -48,6 +48,7 @@ rootProject.name = "ComposeSushi"
 
 includeKits(
     "sushi/sushi-core",
+    "sushi/sushi-compose-core",
     "sushi/sushi-compose",
 )
 
