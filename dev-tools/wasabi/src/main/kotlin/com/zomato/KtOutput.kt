@@ -38,11 +38,37 @@ internal fun generateKtOutput(
     val stringResArr = config.glyphs.map { icon ->
         """val Icon${icon.css.sanitize()} = SushiIconCode("${icon.code.toString(16)}")"""
     }
+
+    val output = buildString {
+        appendLine(
+            """
+                package $packageName
+
+                // Generated file. DO NOT EDIT.
+                object $objectName {
+${stringResArr.joinToString("\n") { "                    $it" }}
+                }
+            """.trimIndent()
+        )
+    }
+
+    return output
+}
+
+/**
+ * Generates the preview that lists every icon. It is a separate file because it needs Compose,
+ * while the icon codes live in sushi-core, which has none.
+ */
+internal fun generateKtPreviewOutput(
+    config: Config,
+    objectName: String = "SushiIconCodes",
+    packageName: String = "com.zomato.sushi.compose.atoms.icon"
+): String {
     val previewList = config.glyphs.map { icon ->
         "\"${icon.css.sanitize()}\" to $objectName.Icon${icon.css.sanitize()},"
     }
 
-    val output = buildString {
+    return buildString {
         appendLine(
             """
                 package $packageName
@@ -51,10 +77,6 @@ internal fun generateKtOutput(
                 import org.jetbrains.compose.ui.tooling.preview.Preview
 
                 // Generated file. DO NOT EDIT.
-                object $objectName {
-${stringResArr.joinToString("\n") { "                    $it" }}
-                }
-
                 @Preview(widthDp = 560)
                 @Composable
                 private fun ${objectName}Preview() {
@@ -66,6 +88,4 @@ ${previewList.joinToString("\n") { "                        $it" }}
             """.trimIndent()
         )
     }
-
-    return output
 }

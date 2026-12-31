@@ -45,7 +45,6 @@ Create your own `SushiTypography` instance:
 
 ```kotlin
 val customTypography = SushiTypography(
-    materialTypography = MaterialTypography,
     bold400 = TextStyle(fontWeight = FontWeight.Bold, fontSize = 24.sp, fontFamily = OkraFontFamily),
     // ...fill every required style (see Type.kt)
 )

@@ -13,9 +13,11 @@ kotlinxCollectionsImmutable = "0.5.1"
 android-compileSdk = "37"
 android-minSdk = "21"
 android-targetSdk = "37"
+android-wear-minSdk = "33"
 androidx-activity = "1.13.0"
 androidx-lifecycle = "2.10.0"
 composeMultiplatform = "1.11.1"
+wearCompose = "1.7.2"
 napier = "2.7.1"
 maven-publish = "0.37.0"
 slack-lint-checks = "1.5.2"
@@ -26,6 +28,8 @@ gradle-maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-pl
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+androidx-wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "wearCompose" }
+androidx-wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "wearCompose" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }

@@ -14,11 +14,17 @@ fun main(args: Array<String>) {
         objectName = parsedArgs.objectName,
         packageName = parsedArgs.packageName
     )
+    val ktPreviewContent = generateKtPreviewOutput(
+        config = filteredConfig,
+        objectName = parsedArgs.objectName,
+        packageName = parsedArgs.packageName
+    )
     val mkDocsContent = generateMkDocsIconBrowserPage(filteredConfig)
 
     val outputDir = generatedOutputDirectory()
 
     writeFile(File(outputDir, "${parsedArgs.objectName}.kt"), ktContent)
+    writeFile(File(outputDir, "${parsedArgs.objectName}PreviewList.kt"), ktPreviewContent)
     writeFile(File(outputDir, "icon-browser.md"), mkDocsContent)
 }
 
