@@ -6,7 +6,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
-import com.zomato.sushi.compose.foundation.InternalSushiApi
 import com.zomato.sushi.compose.foundation.SushiFontWeight
 import com.zomato.sushi.compose.foundation.SushiTextSize050
 import com.zomato.sushi.compose.foundation.SushiTextSize100
@@ -102,7 +101,6 @@ class FontWeightProcessor(): Processor {
         }
     }
 
-    @OptIn(InternalSushiApi::class)
     private fun getFontWeight(label: String?): FontWeight {
         val sushiFontWeight = SushiFontWeight.fromLabel(label) ?: SushiFontWeight.Regular
         return sushiFontWeight.fontWeight()

@@ -8,7 +8,6 @@ import com.zomato.sushi.compose.atoms.color.ColorSpec
 import com.zomato.sushi.compose.atoms.color.ColorVariation
 import com.zomato.sushi.compose.atoms.color.getColor
 import com.zomato.sushi.compose.atoms.color.withAlpha
-import com.zomato.sushi.compose.foundation.InternalSushiApi
 import com.zomato.sushi.compose.foundation.SushiTheme
 import com.zomato.sushi.core.SushiColorToken
 
@@ -20,7 +19,6 @@ internal fun MatchGroup.getTextRange(): TextRange {
 
 internal expect fun MatchGroup.getGroupRange(): IntRange
 
-@OptIn(InternalSushiApi::class)
 @Composable
 internal fun parseColor(color: String): Color? {
     var parsedColor: ColorSpec? = ColorName.fromColorName(color)

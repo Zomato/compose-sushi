@@ -1,5 +1,3 @@
-@file:OptIn(InternalSushiApi::class)
-
 package com.zomato.sushi.compose.foundation
 
 import androidx.compose.ui.text.TextStyle
