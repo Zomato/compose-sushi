@@ -8,6 +8,7 @@ iOS, Desktop and Web platforms.
 - **`sushi/sushi-core`** - Plain design values: colours, sizes, font weights, icon names and the Android font files. No Compose, so View code can use it too
 - **`sushi/sushi-compose-core`** - The Sushi theme for Compose: colours, text styles, sizes and icons as Compose types. No Material library
 - **`sushi/sushi-compose`** - Phone components built on `sushi-compose-core` and Material 3
+- **`sushi/sushi-compose-wear`** - Wear OS theme and components built on `sushi-compose-core` and Wear Compose Material 3. Android only
 - **`app/`** - Sample Android/iOS application demonstrating the components
 - **`website/`** - WASM/JS web application for the documentation
 
@@ -27,7 +28,7 @@ iOS, Desktop and Web platforms.
 ./gradlew :sushi-compose:assemble
 
 # Publish to local Maven repository
-./gradlew :sushi-core:publishToMavenLocal :sushi-compose-core:publishToMavenLocal :sushi-compose:publishToMavenLocal
+./gradlew :sushi-core:publishToMavenLocal :sushi-compose-core:publishToMavenLocal :sushi-compose:publishToMavenLocal :sushi-compose-wear:publishToMavenLocal
 ```
 
 ## 📱 Running Sample Applications
