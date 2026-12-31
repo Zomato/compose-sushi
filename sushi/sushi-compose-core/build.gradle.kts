@@ -11,7 +11,7 @@ plugins {
 
 ext {
     set("publishingName", "Sushi Compose Core")
-    set("publishingDescription", "Theme, colours, text styles and icons shared by every Sushi Compose library")
+    set("publishingDescription", "Theme, colours, text styles, text markup and icons shared by every Sushi Compose library")
 }
 
 compose.resources {
